@@ -1,0 +1,99 @@
+# MuralNarrative 默认配置
+
+project:
+  name: MuralNarrative
+  version: "0.1.0"
+  base_dir: .
+
+# 数据路径（用户需自行准备）
+data:
+  mural_images: ./data/murals          # 壁画图像目录
+  cbeta_raw: ./data/cbeta/raw           # CBETA 原始 XML
+  cbeta_processed: ./data/cbeta/processed  # 处理后的段落
+  annotations: ./data/annotations       # 标注数据
+  knowledge_graph: ./data/knowledge_graph
+
+# VLM 视觉语言模型
+vlm:
+  model_name: Qwen/Qwen2.5-VL-7B-Instruct
+  fallback_model: Qwen/Qwen2.5-VL-7B-Instruct
+  max_new_tokens: 2048
+  temperature: 0.1
+  device: auto
+
+# Embedding 模型
+embedding:
+  model_name: BAAI/bge-m3
+  max_length: 512
+  batch_size: 32
+  device: cpu
+  normalize: true
+
+# 检索配置
+retrieval:
+  index_type: faiss_hnsw
+  hnsw_m: 32
+  hnsw_ef_construction: 200
+  hnsw_ef_search: 128
+  top_k_retrieval: 50
+  top_k_rerank: 5
+
+# Cross-Encoder 精排
+reranker:
+  model_name: BAAI/bge-reranker-v2-m3
+  max_length: 512
+  batch_size: 16
+
+# 知识图谱
+knowledge_graph:
+  backend: json
+  json_path: ./configs/knowledge_graph.yaml
+  neo4j:
+    uri: bolt://localhost:7687
+    user: neo4j
+    password: ""
+
+# 经文切分
+passage_split:
+  min_chars: 50
+  max_chars: 300
+  overlap_chars: 30
+  split_markers: ["。", "；", "，"]
+
+# 评估
+evaluation:
+  benchmark_path: ./data/annotations/benchmark.json
+  metrics:
+    - top_k_accuracy
+    - mrr
+    - ndcg
+    - hallucination_rate
+  k_values: [1, 3, 5, 10]
+
+# 训练（Cross-Encoder / VLM LoRA）
+training:
+  cross_encoder:
+    learning_rate: 2.0e-5
+    batch_size: 32
+    epochs: 5
+    warmup_ratio: 0.1
+    weight_decay: 0.01
+    loss: infonce
+    hard_neg_ratio: 2
+    easy_neg_ratio: 2
+
+  vlm_lora:
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: ["q_proj", "v_proj", "k_proj", "o_proj"]
+    learning_rate: 1.0e-4
+    batch_size: 4
+    gradient_accumulation_steps: 8
+    epochs: 3
+
+# 输出
+output:
+  results_dir: ./results
+  log_dir: ./results/logs
+  checkpoint_dir: ./results/checkpoints

@@ -1,0 +1,146 @@
+# 知识图谱配置
+
+schema:
+  entity_types:
+    - Sutra          # 经典
+    - Passage        # 经文段落
+    - TransformationType  # 经变画类型
+    - Narrative      # 叙事事件/故事
+    - VisualElement  # 视觉元素
+    - Figure         # 人物角色
+    - Cave           # 洞窟
+    - Mural          # 壁画
+
+  relation_types:
+    - DEPICTS         # 壁画 → 叙事
+    - SOURCED_FROM    # 叙事 → 经典段落
+    - BELONGS_TO      # 段落 → 经典
+    - HAS_ELEMENT     # 叙事 → 视觉元素
+    - HAS_FIGURE      # 叙事 → 人物
+    - LOCATED_IN      # 壁画 → 洞窟
+    - VARIANT_OF      # 不同朝代的同题材关联
+    - SIMILAR_TO      # 相似叙事
+
+# 第一期种子知识（10 种经变画）
+seed_transformations:
+  - id: guanjing_bian
+    name_zh: 观无量寿经变
+    name_en: Visualization Sutra Transformation
+    sutra_id: T12n0365
+    typical_caves: [217, 172, 320, 148, 45]
+    dynasties: [初唐, 盛唐, 中唐, 晚唐]
+    key_visual_markers:
+      - 中央说法佛
+      - 七宝池八功德水
+      - 宝楼阁
+      - 九品往生
+      - 十六观条幅
+      - 未生怨太子
+
+  - id: amituo_bian
+    name_zh: 阿弥陀经变
+    name_en: Amitabha Sutra Transformation
+    sutra_id: T12n0366
+    typical_caves: [220, 329, 172]
+    dynasties: [初唐, 盛唐]
+    key_visual_markers:
+      - 西方极乐世界
+      - 莲花化生
+      - 歌舞供养
+      - 宝树
+
+  - id: fahua_bian
+    name_zh: 法华经变
+    name_en: Lotus Sutra Transformation
+    sutra_id: T09n0262
+    typical_caves: [23, 217, 159]
+    dynasties: [盛唐, 中唐, 晚唐, 宋]
+    key_visual_markers:
+      - 二佛并坐（释迦多宝）
+      - 火宅喻
+      - 化城喻
+      - 穷子喻
+      - 药王品焚身
+
+  - id: mile_bian
+    name_zh: 弥勒经变
+    name_en: Maitreya Sutra Transformation
+    sutra_id: T14n0453
+    typical_caves: [445, 329, 98]
+    dynasties: [盛唐, 中唐, 五代, 宋]
+    key_visual_markers:
+      - 弥勒下生
+      - 龙华三会
+      - 翅头末城
+      - 一种七收
+
+  - id: weimojie_bian
+    name_zh: 维摩诘经变
+    name_en: Vimalakirti Sutra Transformation
+    sutra_id: T14n0475
+    typical_caves: [220, 335, 103, 159]
+    dynasties: [初唐, 盛唐, 中唐, 晚唐, 五代]
+    key_visual_markers:
+      - 维摩居士
+      - 文殊菩萨
+      - 对坐辩论
+      - 天女散花
+      - 不二法门
+
+  - id: baoen_bian
+    name_zh: 报恩经变
+    name_en: Sutra of Repaying Kindness Transformation
+    sutra_id: T03n0156
+    typical_caves: [98, 85, 156]
+    dynasties: [晚唐, 五代, 宋]
+    key_visual_markers:
+      - 孝养父母
+      - 须闍提割肉
+      - 善友太子入海
+
+  - id: jinguangming_bian
+    name_zh: 金光明经变
+    name_en: Golden Light Sutra Transformation
+    sutra_id: T16n0665
+    typical_caves: [217, 154, 55]
+    dynasties: [盛唐, 中唐]
+    key_visual_markers:
+      - 流水长者
+      - 舍身饲虎
+      - 除病品
+
+  - id: yaoshi_bian
+    name_zh: 药师经变
+    name_en: Medicine Buddha Sutra Transformation
+    sutra_id: T14n0450
+    typical_caves: [220, 148, 112]
+    dynasties: [初唐, 盛唐, 中唐]
+    key_visual_markers:
+      - 药师琉璃光佛
+      - 日光月光菩萨
+      - 十二大愿
+      - 九横死
+
+  - id: laohu_bensheng
+    name_zh: 舍身饲虎（萨埵太子本生）
+    name_en: Prince Mahasattva Jataka
+    sutra_id: T03n0152
+    typical_caves: [254, 428, 301]
+    dynasties: [北魏, 西魏, 北周, 隋]
+    key_visual_markers:
+      - 太子脱衣
+      - 跳崖
+      - 饿虎母子
+      - 骸骨塔
+
+  - id: jiuse_lu
+    name_zh: 九色鹿本生
+    name_en: Nine-Colored Deer Jataka
+    sutra_id: T03n0152
+    typical_caves: [257]
+    dynasties: [北魏]
+    key_visual_markers:
+      - 九色鹿
+      - 溺水人
+      - 国王
+      - 告密者
